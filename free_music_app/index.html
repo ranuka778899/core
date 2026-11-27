@@ -355,6 +355,32 @@ body.is-paused .np-art{transform:scale(.86)}
 .toast{position:fixed;left:50%;bottom:calc(112px + var(--safe-b));transform:translate(-50%,16px);background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .25s,transform .25s;z-index:95;font-weight:600;font-size:14px;pointer-events:none;max-width:calc(100% - 32px);text-align:center;box-shadow:var(--shadow)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ---------- YouTube video dock ---------- */
+.yt-dock{position:fixed;z-index:60;right:max(16px,var(--safe-r));bottom:calc(100px + var(--safe-b));width:384px;background:#000;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.45);display:flex;flex-direction:column}
+.yt-bar{display:flex;align-items:center;gap:6px;height:36px;padding:0 6px 0 12px;background:#141112;color:#fff;font-size:12.5px;font-weight:600;flex:none}
+.yt-bar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yt-bar .icon-btn{color:#fff;width:28px;height:28px}
+.yt-bar .icon-btn:hover{background:rgba(255,255,255,.14)}
+.yt-frame{position:relative;width:100%;aspect-ratio:16/9;min-height:200px}
+.yt-frame iframe,.yt-frame>div{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.yt-dock.in-np{right:auto;bottom:auto;border-radius:14px}
+.yt-dock.in-np .yt-bar{display:none}
+.yt-dock.in-np .yt-frame{aspect-ratio:auto;height:100%;min-height:0}
+body.yt-mode .np-art{transform:none!important;background:transparent;box-shadow:none}
+body.yt-mode .np-art img,body.yt-mode .np-art .ph{visibility:hidden}
+body.yt-docked main#view{padding-bottom:300px}
+.yt-card{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:18px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.yt-logo{width:48px;height:48px;border-radius:12px;background:#E62117;color:#fff;display:grid;place-items:center;flex:none}
+.yt-logo .i{width:22px;height:22px;margin-left:2px}
+.yt-card>div{flex:1 1 220px;min-width:0}
+.yt-card b{display:block;font-size:15.5px}
+.yt-card p{margin:2px 0 0;color:var(--fg-2);font-size:13.5px}
+.sheet ol{margin:0;padding-left:20px;display:grid;gap:8px;color:var(--fg-2);font-size:14px;line-height:1.5}
+.sheet ol a{color:var(--accent);text-decoration:underline}
+.sheet ol b{color:var(--fg)}
+.sheet form p{margin:0;color:var(--fg-2);font-size:14px}
+.sheet button:disabled{opacity:.6;cursor:default}
+
 /* ---------- phones ---------- */
 @media (max-width:760px){
   .app{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto}
@@ -389,6 +415,7 @@ body.is-paused .np-art{transform:scale(.86)}
   .np-title{font-size:20px}
   .toast{bottom:calc(150px + var(--safe-b))}
 }
+@media (max-width:760px){.yt-dock:not(.in-np){left:max(8px,var(--safe-l));right:max(8px,var(--safe-r));width:auto;bottom:calc(140px + var(--safe-b))}}
 @media (max-width:760px) and (max-height:700px){ .np-art{width:min(100%,38vh)} .np-main{gap:12px} }
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -414,6 +441,7 @@ body.is-paused .np-art{transform:scale(.86)}
     <symbol id="i-volume" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9.5 9.5 0 0 1 0 13"/></g></symbol>
     <symbol id="i-mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 6 6M22 9l-6 6"/></g></symbol>
     <symbol id="i-queue" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h14M3 12h14M3 18h8"/><path fill="currentColor" d="M15 15v6l5-3z"/></g></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m6 15 6-6 6 6"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></g></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
@@ -436,7 +464,7 @@ body.is-paused .np-art{transform:scale(.86)}
     <label class="side-search"><span class="sr-only">Search</span><svg class="i"><use href="#i-search"/></svg><input id="sideq" type="search" placeholder="Search" autocomplete="off"></label>
     <nav class="nav">
       <a href="#home" data-r="home"><svg class="i"><use href="#i-home"/></svg><span>Listen now</span></a>
-      <a href="#browse" data-r="browse genre trending"><svg class="i"><use href="#i-grid"/></svg><span>Browse</span></a>
+      <a href="#browse" data-r="browse genre trending ytcharts"><svg class="i"><use href="#i-grid"/></svg><span>Browse</span></a>
       <a href="#radio" data-r="radio"><svg class="i"><use href="#i-radio"/></svg><span>Radio</span></a>
       <div class="nav-label">Library</div>
       <a href="#recent" data-r="recent"><svg class="i"><use href="#i-clock"/></svg><span>Recently played</span></a>
@@ -476,7 +504,7 @@ body.is-paused .np-art{transform:scale(.86)}
 
   <nav class="tabbar" aria-label="Tabs">
     <a href="#home" data-r="home"><svg class="i"><use href="#i-home"/></svg>Listen now</a>
-    <a href="#browse" data-r="browse genre trending"><svg class="i"><use href="#i-grid"/></svg>Browse</a>
+    <a href="#browse" data-r="browse genre trending ytcharts"><svg class="i"><use href="#i-grid"/></svg>Browse</a>
     <a href="#radio" data-r="radio"><svg class="i"><use href="#i-radio"/></svg>Radio</a>
     <a href="#library" data-r="library liked recent mylist"><svg class="i"><use href="#i-library"/></svg>Library</a>
     <a href="#search" data-r="search artist playlist"><svg class="i"><use href="#i-search"/></svg>Search</a>
@@ -520,6 +548,11 @@ body.is-paused .np-art{transform:scale(.86)}
   </div>
 </section>
 
+<div class="yt-dock" id="ytDock" hidden>
+  <div class="yt-bar"><span id="ytDockTitle">YouTube</span><button class="icon-btn" data-act="np-open" aria-label="Open full player"><svg class="i"><use href="#i-up"/></svg></button><button class="icon-btn" data-act="yt-hide" aria-label="Pause and hide video"><svg class="i"><use href="#i-close"/></svg></button></div>
+  <div class="yt-frame"><div id="ytPlayer"></div></div>
+</div>
+
 <div class="sheet-wrap" id="sheetWrap"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -549,9 +582,13 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('swara:' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem('swara:' + k, JSON.stringify(v)); } catch { /* storage full or blocked */ } },
 };
+// `url` may hold a second, fallback URL after a space (used for YouTube thumbnails).
 function artBox(url, seed, cls = '', extra = '') {
-  return `<div class="artbox ${cls}">${`<span class="ph" style="--h:${hue(seed)}">${ic('note')}</span>`}${url ? `<img src="${esc(url)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">` : ''}${extra}</div>`;
+  const [u, fb] = String(url || '').split(' ');
+  const err = fb ? "if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute('data-fb')}else this.remove()" : 'this.remove()';
+  return `<div class="artbox ${cls}"><span class="ph" style="--h:${hue(seed)}">${ic('note')}</span>${u ? `<img src="${esc(u)}" ${fb ? `data-fb="${esc(fb)}"` : ''} alt="" loading="lazy" decoding="async" onerror="${err}">` : ''}${extra}</div>`;
 }
+const plainArt = (u) => String(u || '').split(' ').pop();
 let toastTimer;
 function toast(msg) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
@@ -677,6 +714,184 @@ function normStation(s, needHttps) {
   };
 }
 
+/* ================= YouTube (official API + official embedded player) ================= */
+const ytKey = () => store.get('ytKey', '');
+const ytRegion = () => store.get('ytRegion', 'LK');
+const ytOrig = () => store.get('ytOrig', true);
+const YT_REGIONS = [['LK', 'Sri Lanka'], ['IN', 'India'], ['US', 'United States'], ['GB', 'United Kingdom'], ['KR', 'South Korea'], ['JP', 'Japan'], ['BR', 'Brazil'], ['DE', 'Germany']];
+const NOT_ORIGINAL = /\b(remix|rmx|sped[ -]?up|slowed|reverb|nightcore|8d|cover|karaoke|instrumental|mashup|bass boosted|nonstop|non-stop|jukebox|1 hour|10 hours|loop|reaction|tutorial|live at|live from|live in|concert)\b/i;
+const filterOriginals = (list, on) => on ? list.filter((t) => !NOT_ORIGINAL.test(t.rawTitle || t.title) && (!t.duration || (t.duration >= 60 && t.duration <= 900))) : list;
+function decodeEntities(s) { const ta = document.createElement('textarea'); ta.innerHTML = s; return ta.value; }
+function isoDur(s) { const m = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(s || ''); return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0; }
+function normYT(it) {
+  if (!it || !it.id || typeof it.id !== 'string' || it.status?.embeddable === false) return null;
+  const sn = it.snippet || {}; const th = sn.thumbnails || {};
+  const raw = decodeEntities(sn.title || '');
+  let title = raw, artist = (sn.channelTitle || '').replace(/\s*-\s*Topic$/i, '').replace(/VEVO$/i, '').trim();
+  const m = /^(.+?)\s+[-–—|]\s+(.+)$/.exec(raw);
+  if (m) { artist = m[1].trim(); title = m[2].trim(); }
+  title = title.replace(/\s*[([](official|lyric|lyrics|audio|video|music video|visuali[sz]er|hd|4k|mv)[^)\]]*[)\]]/gi, '').trim() || raw;
+  const hi = `https://i.ytimg.com/vi/${it.id}/hq720.jpg`, med = (th.medium || th.default || {}).url || `https://i.ytimg.com/vi/${it.id}/mqdefault.jpg`;
+  return {
+    id: 'y' + it.id, kind: 'youtube', rawId: it.id, rawTitle: raw, title, artist: artist || 'YouTube', artistId: '',
+    art: `${(th.maxres || {}).url || hi} ${med}`, artSm: med, artLg: `${(th.maxres || {}).url || hi} ${med}`,
+    duration: isoDur(it.contentDetails?.duration), plays: +(it.statistics?.viewCount || 0), genre: '', link: 'https://www.youtube.com/watch?v=' + it.id,
+  };
+}
+const YouTube = {
+  charts: new Map(),
+  async api(path, params) {
+    const key = ytKey();
+    if (!key) throw Object.assign(new Error('No YouTube key'), { code: 'nokey' });
+    let r;
+    try { r = await fetchT(`https://www.googleapis.com/youtube/v3/${path}?${new URLSearchParams({ ...params, key })}`, 10000); }
+    catch { throw Object.assign(new Error('offline'), { code: 'net' }); }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const why = `${j.error?.errors?.[0]?.reason || ''} ${j.error?.status || ''} ${j.error?.message || ''}`;
+      throw Object.assign(new Error(why), { code: /quota/i.test(why) ? 'quota' : (r.status === 400 || r.status === 403) ? 'badkey' : 'net' });
+    }
+    return j;
+  },
+  async details(ids) {
+    if (!ids.length) return [];
+    const j = await this.api('videos', { part: 'snippet,contentDetails,statistics,status', id: ids.join(','), maxResults: '50' });
+    const byId = new Map((j.items || []).map((x) => [x.id, x]));
+    return ids.map((id) => byId.get(id)).filter(Boolean);
+  },
+  async search(q) {
+    const j = await this.api('search', { part: 'snippet', type: 'video', videoCategoryId: '10', videoEmbeddable: 'true', maxResults: '25', regionCode: ytRegion(), q });
+    const ids = (j.items || []).map((i) => i.id?.videoId).filter(Boolean);
+    return (await this.details(ids)).map(normYT).filter(Boolean);
+  },
+  async chart(region, max = 50) {
+    const k = region + max;
+    if (this.charts.has(k)) return this.charts.get(k);
+    const j = await this.api('videos', { part: 'snippet,contentDetails,statistics,status', chart: 'mostPopular', videoCategoryId: '10', regionCode: region, maxResults: String(max) });
+    const list = (j.items || []).map(normYT).filter(Boolean);
+    this.charts.set(k, list); return list;
+  },
+};
+function ytErrText(e) {
+  return {
+    nokey: 'Set up YouTube first.',
+    badkey: "That YouTube key didn't work. Check that YouTube Data API v3 is turned on and that you copied the whole key.",
+    quota: "Today's free YouTube searches are used up. They reset tomorrow. Charts still work.",
+  }[e && e.code] || "Couldn't reach YouTube. Check your internet connection, then try again.";
+}
+const ytSetupCard = () => `<div class="yt-card"><span class="yt-logo">${ic('play')}</span><div><b>Play original hits from YouTube</b><p>Add a free YouTube key once to search almost any song and play the original here.</p></div><button class="btn btn-primary" data-act="yt-setup">Set up YouTube</button></div>`;
+const ytErrCard = (e) => emptyState(ytErrText(e), '', e && e.code === 'badkey' ? '<button class="btn btn-soft" data-act="yt-setup">Fix YouTube key</button>' : '<button class="btn btn-soft" data-act="retry">Try again</button>');
+const regionChips = () => `<div class="chips">${YT_REGIONS.map(([c, l]) => `<button class="chip ${c === ytRegion() ? 'on' : ''}" data-act="yt-region" data-v="${c}">${esc(l)}</button>`).join('')}</div>`;
+function ytSetup() {
+  const has = ytKey();
+  openSheet(`<form id="sheetForm"><h3>Add YouTube songs</h3>
+    <p>YouTube needs a free key from Google. You make it once, in about 3 minutes:</p>
+    <ol>
+      <li>Open <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a> and sign in with your Google account. If it asks, create a project with any name.</li>
+      <li>Tap <b>Enable</b>.</li>
+      <li>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credentials</a>, tap <b>Create credentials</b>, then <b>API key</b>. Copy the key.</li>
+      <li>Paste the key below and tap <b>Save</b>.</li>
+    </ol>
+    <input id="sheetInput" placeholder="Paste your key (starts with AIza)" autocomplete="off" spellcheck="false" value="${esc(has)}">
+    <div class="btns">${has ? '<button type="button" class="btn btn-soft" data-act="yt-remove">Remove key</button>' : ''}<button type="button" class="btn btn-soft" data-act="sheet-close">Cancel</button><button class="btn btn-primary" type="submit">Save</button></div></form>`);
+  $('#sheetForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const v = $('#sheetInput').value.trim(); if (!v) { $('#sheetInput').focus(); return; }
+    const btn = $('#sheetForm [type=submit]'); btn.disabled = true; btn.textContent = 'Checking…';
+    const old = ytKey(); store.set('ytKey', v); YouTube.charts.clear(); ytCache.clear();
+    try { await YouTube.chart('US', 1); closeSheet(); toast('YouTube is ready'); YTP.preload(); router(true); }
+    catch (err) { store.set('ytKey', old); btn.disabled = false; btn.textContent = 'Save'; toast(ytErrText(err)); }
+  });
+}
+
+/* The official YouTube player. It must stay visible (at least 200×200) while it plays. */
+const YTP = {
+  player: null, ready: false, playing: false, apiP: null, want: null, timer: null, ws: null,
+  loadApi() {
+    if (window.YT && window.YT.Player) return Promise.resolve();
+    if (this.apiP) return this.apiP;
+    this.apiP = new Promise((res, rej) => {
+      const prevCb = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { if (prevCb) prevCb(); res(); };
+      const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api';
+      s.onerror = () => { this.apiP = null; rej(new Error('yt api')); };
+      document.head.appendChild(s);
+    });
+    return this.apiP;
+  },
+  ensure() {
+    if (this.player) return;
+    this.player = new YT.Player('ytPlayer', {
+      width: '100%', height: '100%', playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+      events: {
+        onReady: () => { this.ready = true; this.setVolume(curVol); this.apply(); },
+        onStateChange: (e) => this.onState(e.data),
+        onError: (e) => this.onError(e.data),
+      },
+    });
+  },
+  preload() { this.loadApi().then(() => this.ensure()).catch(() => {}); },
+  async load(id, autoplay, start = 0) {
+    this.want = { id, autoplay, start }; this.playing = false; showDock(true);
+    if (this.ready) { this.apply(); return; }
+    try { await this.loadApi(); this.ensure(); } catch { toast("Couldn't load the YouTube player. Check your internet connection."); }
+  },
+  apply() {
+    const w = this.want; if (!w || !this.ready) return; this.want = null;
+    const opts = { videoId: w.id, startSeconds: w.start || 0 };
+    if (w.autoplay) { this.player.loadVideoById(opts); this.watchStart(); } else this.player.cueVideoById(opts);
+  },
+  watchStart() {
+    clearTimeout(this.ws);
+    this.ws = setTimeout(() => { if (isYT() && !this.playing && !$('#ytDock').hidden) toast('Tap the video to start playing'); }, 4000);
+  },
+  onState(s) {
+    if (!isYT()) return;
+    if (s === 1) { this.playing = true; P.errors = 0; document.body.classList.remove('buffering'); setPlaying(true); this.tick(); }
+    else if (s === 3) document.body.classList.add('buffering');
+    else {
+      this.playing = false; document.body.classList.remove('buffering'); setPlaying(false);
+      if (s === 2) saveNow();
+      if (s === 0) onEnded();
+    }
+  },
+  onError() {
+    if (!isYT()) return;
+    const t = cur(); P.errors++; this.playing = false; setPlaying(false);
+    toast(`“${t ? t.title : 'This video'}” can only play on YouTube. Skipping.`);
+    if (P.errors < 4 && P.pos < P.order.length - 1) setTimeout(() => next(false), 900);
+  },
+  tick() {
+    clearInterval(this.timer);
+    this.timer = setInterval(() => {
+      if (!isYT() || !this.playing) { clearInterval(this.timer); return; }
+      if (!P.seeking) setProgress(this.time(), this.dur() || cur()?.duration || 0);
+      if (Date.now() - lastSave > 5000) { lastSave = Date.now(); saveNow(); }
+    }, 500);
+  },
+  play() { showDock(true); if (this.ready) this.player.playVideo(); },
+  pause() { if (this.ready) this.player.pauseVideo(); },
+  stop() { if (this.ready && this.player.stopVideo) this.player.stopVideo(); this.playing = false; clearInterval(this.timer); showDock(false); },
+  seek(t) { if (this.ready) this.player.seekTo(t, true); },
+  time() { try { return this.ready ? this.player.getCurrentTime() || 0 : 0; } catch { return 0; } },
+  dur() { try { return this.ready ? this.player.getDuration() || 0 : 0; } catch { return 0; } },
+  setVolume(v) { if (!this.ready) return; this.player.setVolume(Math.round(v * 100)); if (v === 0) this.player.mute(); else this.player.unMute(); },
+};
+function showDock(on) { $('#ytDock').hidden = !on; positionDock(); }
+// Docked in a corner normally; sits over the artwork when the full player is open.
+function positionDock() {
+  const d = $('#ytDock'); if (!d) return;
+  const npOpen = $('#np').classList.contains('open');
+  document.body.classList.toggle('yt-docked', !d.hidden && !npOpen);
+  if (d.hidden) return;
+  const art = $('#npArt'); const r = npOpen && art ? art.getBoundingClientRect() : null;
+  if (r && r.width > 0) {
+    const w = Math.max(r.width, 200), h = Math.max(200, (w * 9) / 16);
+    d.classList.add('in-np');
+    d.style.cssText = `left:${r.left + (r.width - w) / 2}px;top:${r.top + (r.height - h) / 2}px;width:${w}px;height:${h}px`;
+  } else { d.classList.remove('in-np'); d.style.cssText = ''; }
+}
+
 /* ================= library (saved in this browser) ================= */
 const lib = { likes: store.get('likes', []), lists: store.get('lists', []), recent: store.get('recent', []) };
 let likedIds = new Set(lib.likes.map((t) => t.id));
@@ -715,6 +930,17 @@ const audio = new Audio();
 audio.preload = 'auto';
 const P = { queue: [], order: [], pos: -1, shuffle: store.get('shuffle', false), repeat: store.get('repeat', 'off'), from: '', errors: 0, hostTry: 0, needsLoad: false, resumeAt: 0, seeking: false };
 const cur = () => P.queue[P.order[P.pos]] || null;
+const isYT = () => cur()?.kind === 'youtube';
+let curVol = 1;
+// One set of controls for both engines: the <audio> element and the YouTube player.
+const Eng = {
+  play() { if (isYT()) YTP.play(); else audio.play().catch(onPlayReject); },
+  pause() { if (isYT()) YTP.pause(); else audio.pause(); },
+  paused() { return isYT() ? !YTP.playing : audio.paused; },
+  time() { return isYT() ? YTP.time() : audio.currentTime; },
+  dur() { return isYT() ? (YTP.dur() || cur()?.duration || 0) : audio.duration; },
+  seek(t) { if (isYT()) YTP.seek(t); else audio.currentTime = t; },
+};
 function buildOrder(start) {
   const idx = P.queue.map((_, i) => i);
   if (P.shuffle) { idx.splice(start, 1); shuffleArr(idx); idx.unshift(start); P.pos = 0; } else P.pos = start;
@@ -730,8 +956,14 @@ function srcFor(t) { return t.kind === 'radio' ? t.stream : Audius.stream(t.rawI
 function loadCurrent(autoplay) {
   const t = cur(); if (!t) return;
   P.hostTry = 0; P.needsLoad = false; P.resumeAt = 0;
-  audio.src = srcFor(t);
-  if (autoplay) audio.play().catch(onPlayReject);
+  if (t.kind === 'youtube') {
+    if (audio.src) { audio.pause(); audio.removeAttribute('src'); audio.load(); }
+    YTP.load(t.rawId, autoplay, 0);
+  } else {
+    YTP.stop();
+    audio.src = srcFor(t);
+    if (autoplay) audio.play().catch(onPlayReject);
+  }
   updateTrackUI(); addRecent(t); saveNow(); renderQueue();
 }
 function onPlayReject(e) { if (e && e.name === 'NotAllowedError') { setPlaying(false); } }
@@ -739,24 +971,26 @@ function togglePlay() {
   const t = cur();
   if (!t) { toast('Choose a song to play'); return; }
   if (P.needsLoad) {
-    P.needsLoad = false; audio.src = srcFor(t);
-    audio.play().catch(onPlayReject); return;
+    P.needsLoad = false;
+    if (t.kind === 'youtube') { YTP.load(t.rawId, true, P.resumeAt); P.resumeAt = 0; }
+    else { audio.src = srcFor(t); audio.play().catch(onPlayReject); }
+    return;
   }
-  if (audio.paused) audio.play().catch(onPlayReject); else audio.pause();
+  if (Eng.paused()) Eng.play(); else Eng.pause();
 }
 function next(auto = false) {
   if (!P.queue.length) return;
   const t = cur();
-  if (auto && P.repeat === 'one' && t && !t.live) { audio.currentTime = 0; audio.play().catch(onPlayReject); return; }
+  if (auto && P.repeat === 'one' && t && !t.live) { Eng.seek(0); Eng.play(); return; }
   if (P.pos < P.order.length - 1) P.pos++;
   else if (P.repeat === 'all' || !auto) { if (P.shuffle) { buildOrder(P.order[0]); P.order = shuffleArr(P.order); } P.pos = 0; }
-  else { audio.pause(); audio.currentTime = 0; return; }
+  else { Eng.pause(); Eng.seek(0); return; }
   loadCurrent(true);
 }
 function prev() {
   const t = cur(); if (!t) return;
-  if (!t.live && audio.currentTime > 3) { audio.currentTime = 0; return; }
-  if (P.pos > 0) { P.pos--; loadCurrent(true); } else if (!t.live) audio.currentTime = 0;
+  if (!t.live && Eng.time() > 3) { Eng.seek(0); return; }
+  if (P.pos > 0) { P.pos--; loadCurrent(true); } else if (!t.live) Eng.seek(0);
 }
 function toggleShuffle() {
   const ci = P.order[P.pos]; P.shuffle = !P.shuffle; store.set('shuffle', P.shuffle);
@@ -779,7 +1013,7 @@ function saveNow() {
   if (!P.queue.length) return;
   // Keep a window around the current song so the queue survives a reload.
   const start = Math.max(0, P.pos - 20), ids = P.order.slice(start, start + 200);
-  store.set('now', { queue: ids.map((i) => slim(P.queue[i])), pos: P.pos - start, t: audio.currentTime || 0, from: P.from });
+  store.set('now', { queue: ids.map((i) => slim(P.queue[i])), pos: P.pos - start, t: Eng.time() || 0, from: P.from });
 }
 function restoreNow() {
   const s = store.get('now', null);
@@ -800,35 +1034,38 @@ function setSleep(v) {
   $('#npSleep').classList.toggle('on', Sleep.endOfTrack || Sleep.until > 0);
 }
 async function fadeStop() {
-  const v0 = audio.volume;
-  for (let k = 10; k >= 0; k--) { audio.volume = v0 * (k / 10); await sleep(300); }
-  audio.pause(); audio.volume = v0; Sleep.until = 0; $('#npSleep').classList.remove('on');
+  const v0 = curVol;
+  for (let k = 10; k >= 0; k--) { setVolume(v0 * (k / 10), false); await sleep(300); }
+  Eng.pause(); setVolume(v0, false); Sleep.until = 0; $('#npSleep').classList.remove('on');
 }
 
 /* audio events */
 function setPlaying(on) { document.body.classList.toggle('is-playing', on); document.body.classList.toggle('is-paused', !on); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = on ? 'playing' : 'paused'; }
-audio.addEventListener('play', () => setPlaying(true));
-audio.addEventListener('pause', () => { setPlaying(false); saveNow(); });
-audio.addEventListener('playing', () => { P.errors = 0; document.body.classList.remove('buffering'); });
-audio.addEventListener('waiting', () => document.body.classList.add('buffering'));
+audio.addEventListener('play', () => { if (!isYT()) setPlaying(true); });
+audio.addEventListener('pause', () => { if (!isYT()) { setPlaying(false); saveNow(); } });
+audio.addEventListener('playing', () => { if (isYT()) return; P.errors = 0; document.body.classList.remove('buffering'); });
+audio.addEventListener('waiting', () => { if (!isYT()) document.body.classList.add('buffering'); });
 audio.addEventListener('loadedmetadata', () => {
+  if (isYT()) return;
   if (P.resumeAt > 0 && isFinite(audio.duration)) { audio.currentTime = Math.min(P.resumeAt, audio.duration - 1); P.resumeAt = 0; }
   setProgress(audio.currentTime, audio.duration);
 });
 let lastSave = 0;
 audio.addEventListener('timeupdate', () => {
+  if (isYT()) return;
   if (!P.seeking) setProgress(audio.currentTime, audio.duration);
   if (Date.now() - lastSave > 5000) { lastSave = Date.now(); saveNow(); }
   if ('mediaSession' in navigator && navigator.mediaSession.setPositionState && isFinite(audio.duration) && audio.duration > 0) {
     try { navigator.mediaSession.setPositionState({ duration: audio.duration, position: Math.min(audio.currentTime, audio.duration), playbackRate: audio.playbackRate }); } catch { /* unsupported */ }
   }
 });
-audio.addEventListener('ended', () => {
-  if (Sleep.endOfTrack) { Sleep.endOfTrack = false; $('#npSleep').classList.remove('on'); return; }
+function onEnded() {
+  if (Sleep.endOfTrack) { Sleep.endOfTrack = false; $('#npSleep').classList.remove('on'); setPlaying(false); return; }
   next(true);
-});
+}
+audio.addEventListener('ended', () => { if (!isYT()) onEnded(); });
 audio.addEventListener('error', async () => {
-  const t = cur(); if (!t || !audio.src) return;
+  const t = cur(); if (!t || !audio.src || t.kind === 'youtube') return;
   document.body.classList.remove('buffering');
   if (t.kind === 'audius') {
     await Audius.discover();
@@ -845,10 +1082,10 @@ audio.addEventListener('error', async () => {
 /* media session (lock screen, headphones, car) */
 if ('mediaSession' in navigator) {
   const ms = navigator.mediaSession; const h = (a, f) => { try { ms.setActionHandler(a, f); } catch { /* unsupported */ } };
-  h('play', togglePlay); h('pause', () => audio.pause()); h('previoustrack', prev); h('nexttrack', () => next(false));
-  h('seekto', (d) => { if (d.seekTime != null) audio.currentTime = d.seekTime; });
-  h('seekbackward', (d) => { audio.currentTime = Math.max(0, audio.currentTime - (d.seekOffset || 10)); });
-  h('seekforward', (d) => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + (d.seekOffset || 10)); });
+  h('play', togglePlay); h('pause', () => Eng.pause()); h('previoustrack', prev); h('nexttrack', () => next(false));
+  h('seekto', (d) => { if (d.seekTime != null) Eng.seek(d.seekTime); });
+  h('seekbackward', (d) => { Eng.seek(Math.max(0, Eng.time() - (d.seekOffset || 10))); });
+  h('seekforward', (d) => { Eng.seek(Math.min(Eng.dur() || 0, Eng.time() + (d.seekOffset || 10))); });
 }
 
 /* ================= player UI ================= */
@@ -868,16 +1105,18 @@ function updateTrackUI() {
   $('#plTitle').textContent = t.title;
   $('#plArtist').innerHTML = t.live ? `<span class="live-pill">LIVE</span> ${esc(t.artist)}` : esc(t.artist);
   $('#npArt').outerHTML = artBox(t.artLg || t.art, t.title, 'np-art').replace('class="artbox ', 'id="npArt" class="artbox ');
-  $('#npBg').style.backgroundImage = t.art ? `url("${t.art.replace(/"/g, '%22')}")` : `linear-gradient(140deg,hsl(${hue(t.title)} 60% 40%),hsl(${hue(t.title) + 40} 60% 18%))`;
+  $('#npBg').style.backgroundImage = t.art ? `url("${plainArt(t.art).replace(/"/g, '%22')}")` : `linear-gradient(140deg,hsl(${hue(t.title)} 60% 40%),hsl(${hue(t.title) + 40} 60% 18%))`;
   $('#npTitle').textContent = t.title;
   $('#npArtist').innerHTML = t.artistId ? `<a href="#artist-${esc(t.artistId)}" data-act="np-close-go">${esc(t.artist)}</a>` : esc(t.artist);
   $('#npFrom').textContent = P.from || 'Swara';
   document.title = `${t.title} · ${t.artist}`;
+  document.body.classList.toggle('yt-mode', t.kind === 'youtube');
+  $('#ytDockTitle').textContent = `${t.title} · ${t.artist}`;
   if ('mediaSession' in navigator && window.MediaMetadata) {
-    const art = t.artLg || t.art;
+    const art = plainArt(t.artLg || t.art);
     navigator.mediaSession.metadata = new MediaMetadata({ title: t.title, artist: t.artist, album: P.from || 'Swara', artwork: art ? [{ src: art, sizes: '480x480' }] : [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] });
   }
-  setProgress(0, t.duration); syncLikes(); markPlaying(); updateModeUI();
+  setProgress(0, t.duration); syncLikes(); markPlaying(); updateModeUI(); positionDock();
 }
 function updateModeUI() {
   for (const b of [$('#btnShuffle'), $('#npShuffle')]) b.classList.toggle('on', P.shuffle);
@@ -899,26 +1138,26 @@ function renderQueue() {
 }
 function bindSeek(input) {
   input.addEventListener('input', () => {
-    P.seeking = true; const d = audio.duration || cur()?.duration || 0; const t = (input.value / 1000) * d;
+    P.seeking = true; const d = Eng.dur() || cur()?.duration || 0; const t = (input.value / 1000) * d;
     input.style.setProperty('--p', input.value / 10 + '%');
     $('#tCur').textContent = $('#npCur').textContent = fmt(t);
   });
   input.addEventListener('change', () => {
-    const d = audio.duration || cur()?.duration || 0; const t = (input.value / 1000) * d; P.seeking = false;
-    if (P.needsLoad) { P.resumeAt = t; togglePlay(); } else if (isFinite(t)) audio.currentTime = t;
+    const d = Eng.dur() || cur()?.duration || 0; const t = (input.value / 1000) * d; P.seeking = false;
+    if (P.needsLoad) { P.resumeAt = t; togglePlay(); } else if (isFinite(t)) Eng.seek(t);
   });
 }
 bindSeek($('#seek')); bindSeek($('#npSeek'));
 function setVolume(v, save = true) {
-  audio.volume = v; audio.muted = v === 0;
+  curVol = v; audio.volume = v; audio.muted = v === 0; YTP.setVolume(v);
   for (const s of [$('#vol'), $('#npVol')]) { s.value = Math.round(v * 100); s.style.setProperty('--p', v * 100 + '%'); }
   $('#btnMute').innerHTML = ic(v === 0 ? 'mute' : 'volume');
   if (save) store.set('vol', v);
 }
 let preMute = 1;
 for (const s of [$('#vol'), $('#npVol')]) s.addEventListener('input', () => setVolume(s.value / 100));
-function openNP() { const np = $('#np'); np.classList.add('open'); np.setAttribute('aria-hidden', 'false'); renderQueue(); }
-function closeNP() { const np = $('#np'); np.classList.remove('open', 'show-queue'); np.setAttribute('aria-hidden', 'true'); }
+function openNP() { const np = $('#np'); np.classList.add('open'); np.setAttribute('aria-hidden', 'false'); renderQueue(); positionDock(); setTimeout(positionDock, 480); }
+function closeNP() { const np = $('#np'); np.classList.remove('open', 'show-queue'); np.setAttribute('aria-hidden', 'true'); positionDock(); }
 
 /* swipe down to close on phones */
 (() => {
@@ -954,8 +1193,9 @@ function trackMenu(t, ctx = {}) {
   if (!t.live) items.push({ icon: 'plus', label: 'Add to a playlist', fn: () => pickList(t) });
   items.push({ icon: isLiked(t) ? 'heartf' : 'heart', label: isLiked(t) ? 'Remove from Liked songs' : 'Add to Liked songs', fn: () => toggleLike(t) });
   if (t.artistId) items.push({ icon: 'user', label: 'Go to artist', fn: () => { closeNP(); location.hash = 'artist-' + t.artistId; } });
+  if (t.kind === 'youtube') items.push({ icon: 'search', label: `More songs by ${t.artist}`, fn: () => { closeNP(); searchQ = t.artist; $('#sideq').value = searchQ; if (parseRoute().name === 'search') router(true); else location.hash = 'search'; } });
   if (ctx.listId) items.push({ icon: 'trash', label: 'Remove from this playlist', cls: 'danger', fn: () => { const l = getList(ctx.listId); if (!l) return; l.tracks = l.tracks.filter((x) => x.id !== t.id); saveLib(); router(true); toast('Removed from playlist'); } });
-  if (t.link) items.push({ icon: 'link', label: t.live ? 'Station website' : 'Open on Audius', href: t.link });
+  if (t.link) items.push({ icon: 'link', label: t.live ? 'Station website' : t.kind === 'youtube' ? 'Open on YouTube' : 'Open on Audius', href: t.link });
   menu(sheetHead(t), items);
 }
 function pickList(t) {
@@ -989,7 +1229,7 @@ function trackRows(tracks, opts = {}) {
     <div class="row" data-play="${key}" data-i="${i}" data-tid="${esc(t.id)}" ${opts.from ? `data-from="${esc(opts.from)}"` : ''}>
       ${artBox(t.artSm || t.art, t.title, 'row-art', `<span class="ov">${ic('play')}${eq}</span>`)}
       <div class="row-meta"><div class="row-title">${esc(t.title)}</div><div class="row-sub">${artistLink(t)}</div></div>
-      <span class="row-plays">${t.live ? (t.bitrate ? t.bitrate + ' kbps' : 'Live') : t.plays ? compact(t.plays) + ' plays' : esc(t.genre)}</span>
+      <span class="row-plays">${t.live ? (t.bitrate ? t.bitrate + ' kbps' : 'Live') : t.plays ? compact(t.plays) + (t.kind === 'youtube' ? ' views' : ' plays') : esc(t.genre)}</span>
       ${likeBtn(t)}
       <span class="row-dur">${t.live ? 'LIVE' : fmt(t.duration)}</span>
       <button class="icon-btn" data-act="more" aria-label="More options">${ic('more')}</button>
@@ -1040,7 +1280,8 @@ const Views = {
     const greet = d.getHours() < 12 ? 'Good morning' : d.getHours() < 18 ? 'Good afternoon' : 'Good evening';
     view.innerHTML = `<div class="wrap">
       <header class="page-head"><div><div class="eyebrow">${esc(greet)} · ${d.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</div><h1 class="page-title">Listen now</h1></div></header>
-      <section class="section" style="margin-top:22px" id="sTop">${skShelf(4, true)}</section>
+      <section class="section" style="margin-top:22px">${sectionHead('Top songs on YouTube', 'Original hits, updated every day', ytKey() ? 'ytcharts-' + ytRegion() : '')}${ytKey() ? regionChips() : ''}<div id="sYT" style="margin-top:12px">${ytKey() ? skRows(4) : ytSetupCard()}</div></section>
+      <section class="section" id="sTop">${skShelf(4, true)}</section>
       ${lib.recent.length ? `<section class="section">${sectionHead('Recently played', '', 'recent')}${trackCards(lib.recent.slice(0, 14), 'Recently played')}</section>` : ''}
       <section class="section">${sectionHead('Top songs this week', 'The most played free tracks right now', 'trending')}<div id="sSongs">${skRows(4)}</div></section>
       <section class="section">${sectionHead('Popular playlists', 'Made by artists and listeners')}<div id="sPl">${skShelf()}</div></section>
@@ -1048,6 +1289,10 @@ const Views = {
       <section class="section">${sectionHead('Live radio', 'Stations from around the world', 'radio')}<div id="sRadio">${skShelf()}</div></section>
       <section class="section">${sectionHead('Browse by genre', '', 'browse')}<div class="tiles">${GENRES.slice(0, 8).map(tile).join('')}</div></section>
     </div>`;
+    if (ytKey()) {
+      YouTube.chart(ytRegion()).then((ts) => live(tok) && fill('#sYT', ts.length ? songGrid(filterOriginals(ts, true).slice(0, 24), 0, 'YouTube · Top songs') : emptyState('No chart for this country right now', 'Pick another country.')))
+        .catch((e) => live(tok) && fill('#sYT', ytErrCard(e)));
+    }
     Audius.trending().then((ts) => {
       if (!live(tok)) return;
       if (!ts.length) { fill('#sTop', errorState()); fill('#sSongs', ''); return; }
@@ -1065,6 +1310,7 @@ const Views = {
   browse() {
     view.innerHTML = `<div class="wrap"><header class="page-head"><div><div class="eyebrow">${GENRES.length} genres</div><h1 class="page-title">Browse</h1></div></header>
       <section class="section">${sectionHead('Charts')}<div class="lib-tiles">
+        <a class="lib-tile" href="#ytcharts-${ytRegion()}">${artBox('', 'yt', '', `<span class="grad-heart" style="background:linear-gradient(140deg,#FF3D3D,#8E0E1A)">${ic('play')}</span>`)}<div><div class="lt">YouTube top songs</div><div class="ls">Original hits by country</div></div></a>
         <a class="lib-tile" href="#trending">${artBox('', 'charts', '', `<span class="grad-heart" style="background:linear-gradient(140deg,#FF8A5B,#7B2FF7)">${ic('note')}</span>`)}<div><div class="lt">Top 100 songs</div><div class="ls">This week, month or all time</div></div></a>
         <a class="lib-tile" href="#radio">${artBox('', 'radio', '', `<span class="grad-clock">${ic('radio')}</span>`)}<div><div class="lt">Live radio</div><div class="ls">Thousands of stations</div></div></a>
       </div></section>
@@ -1072,6 +1318,24 @@ const Views = {
   },
 
   trending(tok, arg) { return Views.genre(tok, arg, true); },
+
+  async ytcharts(tok, arg) {
+    const region = (arg || ytRegion()).toUpperCase();
+    store.set('ytRegion', region);
+    const name = (YT_REGIONS.find((r) => r[0] === region) || [region, region])[1];
+    view.innerHTML = `<div class="wrap">
+      <div class="genre-banner" style="--a:#E62117;--b:#4A0A10"><div class="eyebrow" style="color:rgba(255,255,255,.8)">YouTube charts</div><h1 class="page-title">Top songs · ${esc(name)}</h1><div id="yBtns"></div></div>
+      <div style="margin:18px 0 8px">${regionChips()}</div>
+      <div id="yList">${ytKey() ? skRows(10) : ytSetupCard()}</div></div>`;
+    if (!ytKey()) return;
+    try {
+      const ts = filterOriginals(await YouTube.chart(region), true);
+      if (!live(tok)) return;
+      const from = `YouTube · Top songs · ${name}`;
+      fill('#yList', trackRows(ts, { from, empty: emptyState('No chart for this country right now', 'Pick another country.') }));
+      if (ts.length) fill('#yBtns', playBtns(reg(ts), from).replace('class="btns"', 'class="btns" style="margin:0"'));
+    } catch (e) { if (live(tok)) fill('#yList', ytErrCard(e)); }
+  },
 
   async genre(tok, arg, isTop = false) {
     let time = 'week', slug = arg;
@@ -1117,6 +1381,7 @@ const Views = {
       <div id="sr"></div></div>`;
     const q = $('#q');
     q.addEventListener('input', () => { searchQ = q.value; $('#sideq').value = searchQ; debounceSearch(); });
+    q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(searchTimer); runSearch(renderTok, true); q.blur(); } });
     if (matchMedia('(hover:hover)').matches) q.focus();
     runSearch(tok);
   },
@@ -1153,9 +1418,10 @@ const Views = {
       <section class="section">${sectionHead('Your playlists')}${lib.lists.length ? `<div class="lib-tiles">${lib.lists.map((l) => `<a class="lib-tile" href="#mylist-${l.id}">${mosaic(l.tracks, l.name)}<div style="min-width:0"><div class="lt">${esc(l.name)}</div><div class="ls">${l.tracks.length} songs</div></div></a>`).join('')}</div>` : emptyState('No playlists yet', 'Tap ⋯ on any song, then choose “Add to a playlist”.', '<button class="btn btn-primary" data-act="new-list">' + ic('plus') + 'New playlist</button>')}</section>
       <section class="section">${sectionHead('Settings')}<div class="settings">
         <div class="setting"><b>Appearance</b><div class="chips">${['system', 'light', 'dark'].map((v) => `<button class="chip ${theme() === v ? 'on' : ''}" data-act="theme" data-v="${v}">${v[0].toUpperCase() + v.slice(1)}</button>`).join('')}</div></div>
+        <div class="setting"><b>YouTube songs</b><button class="btn btn-soft" data-act="yt-setup">${ic('play')}${ytKey() ? 'Change YouTube key' : 'Set up YouTube'}</button></div>
         <div class="setting"><b>Sleep timer</b><button class="btn btn-soft" data-act="sleep">${ic('moon')}Set timer</button></div>
         <div class="setting"><b>Clear listening history</b><button class="btn btn-soft" data-act="clear-recent">${ic('trash')}Clear</button></div>
-        <p class="about">Swara plays music that artists share for free on <a href="https://audius.co" target="_blank" rel="noopener">Audius</a>, at the highest quality the artist uploaded, and live stations listed by <a href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a>. Your likes, playlists and history are stored only in this browser. Keyboard: Space plays or pauses, ← and → skip 10 seconds, Shift with ← or → changes song, L likes the song, / opens search.</p>
+        <p class="about">Swara plays original songs through YouTube's official player (with your own free YouTube key), music that artists share for free on <a href="https://audius.co" target="_blank" rel="noopener">Audius</a>, and live stations listed by <a href="https://www.radio-browser.info" target="_blank" rel="noopener">Radio Browser</a>. YouTube songs show their video while they play and stop when your phone's screen locks; Audius songs and radio keep playing in the background. Your likes, playlists and history are stored only in this browser. Keyboard: Space plays or pauses, ← and → skip 10 seconds, Shift with ← or → changes song, L likes the song, / opens search.</p>
       </div></section></div>`;
   },
 
@@ -1192,27 +1458,47 @@ function collHead({ art, round, kicker, title, sub, desc, btns }) {
 const collSkeleton = (round) => `<header class="coll ${round ? 'round' : ''}"><div class="artbox sk"></div><div class="coll-info"><div class="sk sk-line" style="width:90px"></div><div class="sk" style="height:38px;width:60%;margin-top:8px"></div><div class="sk sk-line" style="width:40%"></div></div></header>`;
 
 /* search */
-let searchQ = '', searchTimer;
+let searchQ = '', searchTimer, ytTimer, searchSeq = 0, ytSeq = 0;
+const ytCache = new Map();
 function debounceSearch() { clearTimeout(searchTimer); searchTimer = setTimeout(() => runSearch(renderTok), 350); }
-async function runSearch(tok) {
+async function runSearch(tok, now = false) {
   const q = searchQ.trim(); const box = $('#sr'); if (!box) return;
+  clearTimeout(ytTimer);
   if (!q) { box.innerHTML = `<section class="section">${sectionHead('Browse categories')}<div class="tiles">${GENRES.map(tile).join('')}</div></section>`; return; }
-  box.innerHTML = `<section class="section">${sectionHead('Songs')}${skRows(6)}</section>`;
+  if (!$('#srRest')) box.innerHTML = '<div id="srYT"></div><div id="srRest"></div>';
+  // YouTube searches cost daily quota, so wait a little longer for typing to stop.
+  if (now || ytCache.has(q) || !ytKey()) runYT(tok, q); else ytTimer = setTimeout(() => runYT(tok, q), 700);
+  $('#srRest').innerHTML = `<section class="section">${sectionHead('Free songs on Audius')}${skRows(4)}</section>`;
   const my = ++searchSeq;
   const [tr, us, pl, ra] = await Promise.allSettled([Audius.searchTracks(q), Audius.searchUsers(q), Audius.searchPlaylists(q), Radio.search({ name: q, limit: 20 })]);
-  if (my !== searchSeq || !live(tok) || !$('#sr')) return;
+  if (my !== searchSeq || !live(tok) || !$('#srRest')) return;
   const ok = (r) => (r.status === 'fulfilled' ? r.value : []);
   const songs = ok(tr), artists = ok(us), lists2 = ok(pl), stations = ok(ra);
-  if ([tr, us, pl, ra].every((r) => r.status === 'rejected')) { $('#sr').innerHTML = `<section class="section">${errorState()}</section>`; return; }
-  if (!songs.length && !artists.length && !lists2.length && !stations.length) { $('#sr').innerHTML = `<section class="section">${emptyState(`No results for “${q}”`, 'Check the spelling or try another word.')}</section>`; return; }
-  $('#sr').innerHTML =
-    (songs.length ? `<section class="section">${sectionHead('Songs')}${trackRows(songs.slice(0, 30), { from: `Search: ${q}` })}</section>` : '') +
-    (artists.length ? `<section class="section">${sectionHead('Artists')}${collCards(artists, (u) => 'artist-' + u.id, (u) => compact(u.followers) + ' followers', true)}</section>` : '') +
+  if ([tr, us, pl, ra].every((r) => r.status === 'rejected')) { $('#srRest').innerHTML = `<section class="section">${errorState()}</section>`; return; }
+  if (!songs.length && !artists.length && !lists2.length && !stations.length) { $('#srRest').innerHTML = ytKey() ? '' : `<section class="section">${emptyState(`No results for “${q}”`, 'Check the spelling or try another word.')}</section>`; return; }
+  $('#srRest').innerHTML =
+    (songs.length ? `<section class="section">${sectionHead('Free songs on Audius')}${trackRows(songs.slice(0, 30), { from: `Search: ${q}` })}</section>` : '') +
+    (artists.length ? `<section class="section">${sectionHead('Artists on Audius')}${collCards(artists, (u) => 'artist-' + u.id, (u) => compact(u.followers) + ' followers', true)}</section>` : '') +
     (lists2.length ? `<section class="section">${sectionHead('Playlists')}${collCards(lists2, (p) => 'playlist-' + p.id, (p) => p.owner)}</section>` : '') +
     (stations.length ? `<section class="section">${sectionHead('Radio stations')}${trackCards(stations, `Search: ${q}`)}</section>` : '');
   markPlaying();
 }
-let searchSeq = 0;
+async function runYT(tok, q) {
+  if (!$('#srYT')) return;
+  if (!ytKey()) { $('#srYT').innerHTML = `<section class="section">${ytSetupCard()}</section>`; return; }
+  const my = ++ytSeq;
+  const head = () => `<div class="section-head"><div><h2>Songs on YouTube</h2><p>Original songs and official videos</p></div><button class="chip ${ytOrig() ? 'on' : ''}" data-act="yt-originals" aria-pressed="${ytOrig()}">Originals only</button></div>`;
+  let list = ytCache.get(q);
+  if (!list) {
+    $('#srYT').innerHTML = `<section class="section">${head()}${skRows(5)}</section>`;
+    try { list = await YouTube.search(q); ytCache.set(q, list); }
+    catch (e) { if (my === ytSeq && live(tok) && $('#srYT')) $('#srYT').innerHTML = `<section class="section">${head()}${ytErrCard(e)}</section>`; return; }
+  }
+  if (my !== ytSeq || !live(tok) || !$('#srYT')) return;
+  const shown = filterOriginals(list, ytOrig());
+  $('#srYT').innerHTML = `<section class="section">${head()}${trackRows(shown.slice(0, 25), { from: `YouTube: ${q}`, empty: emptyState('No original songs found', 'Turn off “Originals only” to see remixes and covers too.') })}</section>`;
+  markPlaying();
+}
 
 /* router */
 function parseRoute() {
@@ -1258,8 +1544,8 @@ document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"][data-play]')) { e.preventDefault(); e.target.click(); return; }
   if (typing || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); togglePlay(); }
-  else if (e.key === 'ArrowRight' && e.target.type !== 'range') { e.preventDefault(); if (e.shiftKey) next(false); else if (!cur()?.live) audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 10); }
-  else if (e.key === 'ArrowLeft' && e.target.type !== 'range') { e.preventDefault(); if (e.shiftKey) prev(); else if (!cur()?.live) audio.currentTime = Math.max(0, audio.currentTime - 10); }
+  else if (e.key === 'ArrowRight' && e.target.type !== 'range') { e.preventDefault(); if (e.shiftKey) next(false); else if (!cur()?.live) Eng.seek(Math.min(Eng.dur() || 0, Eng.time() + 10)); }
+  else if (e.key === 'ArrowLeft' && e.target.type !== 'range') { e.preventDefault(); if (e.shiftKey) prev(); else if (!cur()?.live) Eng.seek(Math.max(0, Eng.time() - 10)); }
   else if (e.key.toLowerCase() === 'l' && cur() && !cur().live) toggleLike(cur());
   else if (e.key === '/') { e.preventDefault(); if (matchMedia('(max-width:760px)').matches) location.hash = 'search'; else $('#sideq').focus(); }
 });
@@ -1286,7 +1572,7 @@ function handleAct(name, el, e) {
     case 'np-open': if (cur()) openNP(); break;
     case 'np-close': closeNP(); break;
     case 'np-close-go': closeNP(); location.hash = el.getAttribute('href').slice(1); break;
-    case 'np-queue': { if (!cur()) break; const np = $('#np'); if (!np.classList.contains('open')) { openNP(); np.classList.add('show-queue'); } else np.classList.toggle('show-queue'); $('#npQueueBtn').classList.toggle('on', np.classList.contains('show-queue')); break; }
+    case 'np-queue': { if (!cur()) break; const np = $('#np'); if (!np.classList.contains('open')) { openNP(); np.classList.add('show-queue'); } else np.classList.toggle('show-queue'); $('#npQueueBtn').classList.toggle('on', np.classList.contains('show-queue')); positionDock(); break; }
     case 'qplay': P.pos = +el.dataset.k; loadCurrent(true); break;
     case 'qremove': { const k = +el.dataset.k; P.order.splice(k, 1); renderQueue(); saveNow(); break; }
     case 'clear-queue': P.order = P.order.slice(0, P.pos + 1); renderQueue(); saveNow(); toast('Up next cleared'); break;
@@ -1296,7 +1582,12 @@ function handleAct(name, el, e) {
       else { P.shuffle = false; store.set('shuffle', false); playList(l, 0, el.dataset.from); }
       updateModeUI(); break;
     }
-    case 'mute': { if (audio.volume > 0) { preMute = audio.volume; setVolume(0); } else setVolume(preMute || 1); break; }
+    case 'mute': { if (curVol > 0) { preMute = curVol; setVolume(0); } else setVolume(preMute || 1); break; }
+    case 'yt-setup': ytSetup(); break;
+    case 'yt-remove': store.set('ytKey', ''); closeSheet(); toast('YouTube key removed'); router(true); break;
+    case 'yt-region': store.set('ytRegion', el.dataset.v); if (parseRoute().name === 'ytcharts') location.hash = 'ytcharts-' + el.dataset.v; else router(true); break;
+    case 'yt-originals': { store.set('ytOrig', !ytOrig()); const q = searchQ.trim(); if (q) runYT(renderTok, q); break; }
+    case 'yt-hide': Eng.pause(); showDock(false); break;
     case 'sleep': sleepMenu(); break;
     case 'sheet-fn': { const f = sheetFns[+el.dataset.k]; closeSheet(); if (f) f(); break; }
     case 'sheet-close': closeSheet(); if (el.tagName === 'A') window.open(el.href, '_blank', 'noopener'); break;
@@ -1315,6 +1606,8 @@ function handleAct(name, el, e) {
 applyTheme(theme());
 setVolume(store.get('vol', 1), false);
 updateModeUI(); renderSideLists(); restoreNow(); router();
+if (ytKey()) YTP.preload();
+window.addEventListener('resize', positionDock);
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>

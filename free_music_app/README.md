@@ -5,7 +5,9 @@ A free music streaming web app, styled like a modern music player. Everything in
 - **Songs, albums and playlists** from [Audius](https://audius.co), a free platform where artists upload their own music. Tracks stream at the highest quality the artist uploaded. Paid or locked tracks are hidden.
 - **Live radio** from thousands of stations worldwide (including Sri Lanka and India), listed by [Radio Browser](https://www.radio-browser.info).
 
-You don't need an account, an API key or a server.
+- **Original songs from YouTube** (optional): search almost any song or artist and see YouTube's top songs by country. Songs play in YouTube's official player, and an **Originals only** filter hides remixes, sped-up versions and covers. YouTube songs show their video while they play and stop when your phone's screen locks.
+
+Audius and radio need no account or key. YouTube needs a free YouTube Data API key from Google. The app shows you how to make one under **Library → Settings → Set up YouTube**. The key is saved only in your browser. The free key allows about 100 searches a day, and charts barely use it.
 
 ## Features
 
